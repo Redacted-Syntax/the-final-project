@@ -1,0 +1,104 @@
+import { useState } from "react";
+import data from "../data.js";
+import Card from "../components/Card.jsx";
+import Button from "../components/Button.jsx";
+import "../index.css";
+
+function Home() {
+  const [extensions, setExtensions] = useState(data);
+  const [filter, setFilter] = useState("all");
+  const [darkMode, setDarkMode] = useState(false); // bonus
+
+  // form fields (bonus)
+  const [newName, setNewName] = useState("");
+  const [newDescription, setNewDescription] = useState("");
+
+  // flip isActive on the ONE card whose id matches
+  function toggleActive(id) {
+    setExtensions(
+      extensions.map((ext) =>
+        ext.id === id ? { ...ext, isActive: !ext.isActive } : ext
+      )
+    );
+  }
+
+  // keep every card EXCEPT the one we removed
+  function removeExtension(id) {
+    setExtensions(extensions.filter((ext) => ext.id !== id));
+  }
+
+  function handleFilterChange(newFilter) {
+    setFilter(newFilter);
+  }
+
+  // bonus: add a new extension card from the form
+  function handleAddExtension(event) {
+    event.preventDefault();
+    if (newName.trim() === "") return; // don't add blanks
+
+    const newExtension = {
+      id: Date.now(),               // quick guaranteed-unique id
+      logo: "/logos/logo-devlens.svg",    // placeholder icon for now
+      name: newName,
+      description: newDescription,
+      isActive: true,
+    };
+
+    setExtensions([...extensions, newExtension]);
+    setNewName("");
+    setNewDescription("");
+  }
+
+  // THE tricky part: decide which cards to show based on the filter
+  const visibleExtensions = extensions.filter((ext) => {
+    if (filter === "active") return ext.isActive;
+    if (filter === "inactive") return !ext.isActive;
+    return true; // "all"
+  });
+
+  return (
+    <div className={darkMode ? "app dark" : "app light"}>
+      <header className="header">
+        <h1> Extensions </h1>
+        <Button onClick={() => setDarkMode(!darkMode)}>
+          {darkMode ? "Light mode" : "Dark mode"}
+        </Button>
+      </header>
+
+      <div className="filter-bar">
+        <Button onClick={() => handleFilterChange("all")}> All </Button>
+        <Button onClick={() => handleFilterChange("active")}> Active </Button>
+        <Button onClick={() => handleFilterChange("inactive")}> Inactive </Button>
+      </div>
+
+      <form className="add-form" onSubmit={handleAddExtension}>
+        <input
+          type="text"
+          placeholder="Extension name"
+          value={newName}
+          onChange={(e) => setNewName(e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="Short description"
+          value={newDescription}
+          onChange={(e) => setNewDescription(e.target.value)}
+        />
+        <Button type="submit"> Add extension </Button>
+      </form>
+
+      <main className="card-list">
+        {visibleExtensions.map((ext) => (
+          <Card
+            key={ext.id}
+            ext={ext}
+            onToggle={toggleActive}
+            onRemove={removeExtension}
+          />
+        ))}
+      </main>
+    </div>
+  );
+}
+
+export default Home;

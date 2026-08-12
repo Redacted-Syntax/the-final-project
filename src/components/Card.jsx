@@ -1,0 +1,24 @@
+import Toggle from "./Toggle.jsx";
+import Button from "./Button.jsx";
+function Card({ ext, onToggle, onRemove }) {
+  return (
+    <div className="card">
+      <div className="card-top">
+        <img className="card-logo" src={ext.logo} alt={ext.name} />
+        <div>
+          <h3>{ext.name}</h3>
+          <p>{ext.description}</p>
+        </div>
+      </div>
+            <div className="card-bottom">
+        <Button onClick={() => onRemove(ext.id)}>Remove</Button>
+        <Toggle
+          isActive={ext.isActive}
+          onChange={() => onToggle(ext.id)}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default Card;

@@ -1,0 +1,142 @@
+/* ---------- THEME VARIABLES ---------- */
+
+/* LIGHT = Madoka */
+.app.light {
+    --bg: #fff2f8;
+    --surface: #ffffff;
+    --surface-edge: #ffd0e4;
+    --text: #5a2a44;
+    --text-soft: #9c6b86;
+    --primary: #ff8fc0;
+    --primary-strong: #e94b8a;
+    --accent: #f5c94b;
+    --danger: #ff5c8a;
+    --shadow: rgba(233, 75, 138, 0.18);
+}
+
+/* DARK = Devil Homura */
+.app.dark {
+    --bg: #120a1e;
+    --surface: #221338;
+    --surface-edge: #4a2a6e;
+    --text: #ece0f7;
+    --text-soft: #a98fc4;
+    --primary: #a24bd6;
+    --primary-strong: #c76bec;
+    --accent: #d16bce;
+    --danger: #c0304f;
+    --shadow: rgba(162, 75, 214, 0.28);
+}
+
+/* ---------- PAGE ---------- */
+body {
+    background-color: var(--bg);
+}
+.app {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* ---------- LAYOUT (your structure kept) ---------- */
+.header,
+.filter-bar,
+.add-form {
+    display: flex;
+    flex-flow: wrap;
+    gap: 8px;
+    padding: 16px;
+    align-items: center;
+}
+
+.header h1 {
+    margin: 0;
+    color: var(--primary-strong);
+}
+
+.card-list {
+    display: flex;
+    flex-flow: wrap;
+    gap: 16px;
+    padding: 16px;
+    list-style-type: none;
+}
+
+.card {
+    border: 1px solid var(--surface-edge);
+    border-radius: 8px;
+    padding: 16px;
+    width: 300px;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+    background: var(--surface);
+    box-shadow: 0 6px 18px var(--shadow);
+}
+
+.card-top {
+    display: flex;
+    gap: 12px;
+}
+
+.card-logo {
+    width: 48px;
+    height: 48px;
+}
+
+.card-top h3 {
+    margin: 0 0 4px;
+    color: var(--text);
+}
+
+.card-top p {
+    margin: 0;
+    color: var(--text-soft);
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    border-top: 1px solid var(--surface-edge);
+    padding-top: 12px;
+}
+
+/* ---------- BUTTONS + INPUTS ---------- */
+button {
+    font: inherit;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--primary);
+    background: var(--surface);
+    color: var(--text);
+}
+
+button:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary-strong);
+}
+
+.card-bottom button {
+    border-color: var(--danger);
+}
+
+.card-bottom button:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.add-form input {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--surface-edge);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.add-form input::placeholder {
+    color: var(--text-soft);
+}

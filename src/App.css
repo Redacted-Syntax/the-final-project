@@ -1,0 +1,45 @@
+/* TEMP LAYOUT - real styling comes later */
+.header,
+.filter-bar,
+.add-form {
+    display: flex;
+    flex-flow: wrap;
+    gap: 8px;
+    padding: 16px;
+    align-items: center;
+}
+
+.card-list {
+    display: flex;
+    flex-flow: wrap;
+    gap: 16px;
+    padding: 16px;
+    list-style-type: none;
+}
+
+.card {
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 16px;
+    width: 300px;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+}
+
+.card-top {
+    display: flex;
+    gap: 12px;
+}
+
+.card-logo {
+    width: 48px;
+    height: 48px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
