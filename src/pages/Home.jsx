@@ -34,11 +34,11 @@ function Home() {
   // bonus: add a new extension card from the form
   function handleAddExtension(event) {
     event.preventDefault();
-    if (newName.trim() === "") return; // don't add blanks
+    if (newName.trim() === "") return; 
 
     const newExtension = {
-      id: Date.now(),               // quick guaranteed-unique id
-      logo: "/logos/logo-devlens.svg",    // placeholder icon for now
+      id: Date.now(),              
+      logo: "/logos/logo-devlens.svg",   
       name: newName,
       description: newDescription,
       isActive: true,
@@ -49,11 +49,11 @@ function Home() {
     setNewDescription("");
   }
 
-  // THE tricky part: decide which cards to show based on the filter
+  
   const visibleExtensions = extensions.filter((ext) => {
     if (filter === "active") return ext.isActive;
     if (filter === "inactive") return !ext.isActive;
-    return true; // "all"
+    return true; 
   });
 
   return (
@@ -61,8 +61,10 @@ function Home() {
       <header className="header">
         <h1> Extensions </h1>
         <Button onClick={() => setDarkMode(!darkMode)}>
-          {darkMode ? "Light mode" : "Dark mode"}
+          {darkMode ? ("Light mode" + <img src="src/assets/images/icon-sun.svg" alt=" simple drawimg of the sun." />) : 
+          ("Dark mode" + <img src="src/assets/images/icon-moon.svg" alt=" simple drawimg of the moon." />)}
         </Button>
+      
       </header>
 
       <div className="filter-bar">
