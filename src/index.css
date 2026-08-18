@@ -1,5 +1,7 @@
 /* ---------- THEME VARIABLES ---------- */
-
+* {
+    box-sizing: border-box;
+}
 /* LIGHT = Madoka */
 .app.light {
     --bg: #fff2f8;
@@ -78,8 +80,8 @@ body,
 }
 
 .card {
-    border: 1px solid var(--card-border);   
- box-shadow: var(--shadow);
+    border: 1px solid var(--text);   
+ box-shadow: var(--card-border) 0px 2px 8px;
     border-radius: 8px;
     padding: 16px;
     width: 300px;
@@ -87,6 +89,12 @@ body,
     flex-flow: column;
     justify-content: space-between;
     background: var(--surface);
+}
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    align-items: stretch;
 }
 
 .card-top {
@@ -116,6 +124,9 @@ body,
     margin-top: 16px;
     border-top: 1px solid var(--surface-edge);
     padding-top: 12px;
+}
+.card:hover {
+    border-color: var(--soul-pink);
 }
 
 /* ---------- BUTTONS + INPS ---------- */
