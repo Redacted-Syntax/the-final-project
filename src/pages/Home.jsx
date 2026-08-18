@@ -3,16 +3,21 @@ import data from "../data.js";
 import Card from "../components/Card.jsx";
 import Button from "../components/Button.jsx";
 import "../index.css";
+import sunIcon from "../assets/images/icon-sun.svg";
+import moonIcon from "../assets/images/icon-moon.svg";
 
 function Home() {
   const [extensions, setExtensions] = useState(data);
   const [filter, setFilter] = useState("all");
-  const [darkMode, setDarkMode] = useState(false); // bonus
+  
 
   // form fields (bonus)
   const [newName, setNewName] = useState("");
+  const [darkMode, setDarkMode] = useState(false); 
   const [newDescription, setNewDescription] = useState("");
 
+  
+ 
   // flip isActive on the ONE card whose id matches
   function toggleActive(id) {
     setExtensions(
@@ -31,7 +36,6 @@ function Home() {
     setFilter(newFilter);
   }
 
-  // bonus: add a new extension card from the form
   function handleAddExtension(event) {
     event.preventDefault();
     if (newName.trim() === "") return; 
@@ -61,8 +65,18 @@ function Home() {
       <header className="header">
         <h1> Extensions </h1>
         <Button onClick={() => setDarkMode(!darkMode)}>
-          {darkMode ? ("Light mode" + <img src="src/assets/images/icon-sun.svg" alt=" simple drawimg of the sun." />) : 
-          ("Dark mode" + <img src="src/assets/images/icon-moon.svg" alt=" simple drawimg of the moon." />)}
+          {darkMode ? (
+            <>
+              Pink Mode
+              <img src={sunIcon} alt=" simple drawimg of the sun." />
+            </>
+          ) : (
+              <>
+              <img src={moonIcon} alt=" simple drawimg of the moon." />
+
+              Dark mode
+            </>
+          )}
         </Button>
       
       </header>
