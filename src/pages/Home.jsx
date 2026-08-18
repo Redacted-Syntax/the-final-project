@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import data from "../data.js";
 import Card from "../components/Card.jsx";
 import Button from "../components/Button.jsx";
@@ -15,6 +15,7 @@ function Home() {
   const [newName, setNewName] = useState("");
   const [darkMode, setDarkMode] = useState(false); 
   const [newDescription, setNewDescription] = useState("");
+
 
   
  

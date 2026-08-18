@@ -12,6 +12,10 @@
     --accent: #f5c94b;
     --danger: #ff5c8a;
     --shadow: rgba(233, 75, 138, 0.18);
+    --card-border: #ffd6e5;       
+     --slider-off: #d4c5dc;
+    --toggle-knob: #ffffff;
+    --shadow: 0 2px 8px rgba(74, 63, 92, 0.08);
 }
 
    
@@ -30,14 +34,21 @@
 
     --toggle-off: #3a4460;
     --toggle-knob: #ffffff;
+    --card-border: #4a3f5c;
+    --slider-off: #5a4f6c;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 /* ---------- PAGE ---------- */
-body {
-    background-color: var(--bg);
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
 }
 .app {
-    min-height: 100vh;
+    background-color: transparent;
+    min-height: 100%;
     background: var(--bg);
     color: var(--text);
     transition: background 0.35s ease, color 0.35s ease;
@@ -67,7 +78,8 @@ body {
 }
 
 .card {
-    border: 1px solid var(--surface-edge);
+    border: 1px solid var(--card-border);   
+ box-shadow: var(--shadow);
     border-radius: 8px;
     padding: 16px;
     width: 300px;
@@ -75,7 +87,6 @@ body {
     flex-flow: column;
     justify-content: space-between;
     background: var(--surface);
-    box-shadow: 0 6px 18px var(--shadow);
 }
 
 .card-top {
@@ -142,4 +153,57 @@ button:hover {
 
 .add-form input::placeholder {
     color: var(--text-soft);
+}
+
+/* ---------- TOGGLE SWITCH ---------- */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--slider-off);
+    border-radius: 24px;
+    transition: background-color 0.25s ease;
+}
+
+.slider::before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--toggle-knob);
+    border-radius: 50%;
+    transition: transform 0.25s ease;
+}
+
+.switch input:checked+.slider {
+    background-color: var(--accent);
+}
+
+.switch input:checked+.slider::before {
+    transform: translateX(20px);
+}
+
+/* ---------- FILTER BUTTON ACTIVE ---------- */
+.filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
 }
