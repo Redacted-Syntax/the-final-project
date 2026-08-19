@@ -1,8 +1,8 @@
 /* FONT IMPORT */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
-
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap');
 /* RESET */
 * {
+    font-family: "Noto Sans", system-ui, sans-serif;
     display: border-box;
     margin: 0;
     padding: 0;
@@ -51,6 +51,7 @@
 html,
 body,
 #root { 
+    font-family: "Noto Sans", system-ui, sans-serif;
     /* padding: auto; */
     height: 100%;
     margin: 0;
@@ -70,6 +71,7 @@ body,
 .header,
 .filter-bar,
 .add-form {
+    font-family: "Noto Sans", system-ui, sans-serif;
     display: flex;
     flex-flow: row wrap;
     gap: 8px;
@@ -77,6 +79,7 @@ body,
     align-items: center;
 }
 .header {
+    font-family: "Noto Sans", system-ui, sans-serif;
     background: var(--surface);
     background-color: var(--surface-edge);
     justify-content: space-between;
@@ -89,7 +92,7 @@ body,
 
 .header h1 {
     color: var(--text);
-    font-family: system-ui, sans-serif;
+font-family: "Noto Sans", system-ui, sans-serif;
     font-size: 1.4rem;
     font-weight: 700;
     margin: 0;
@@ -139,6 +142,7 @@ body,
 
 .card-top p {
     margin: 0;
+    font-size: 0.875rem;
     color: var(--text-soft);
 }
 

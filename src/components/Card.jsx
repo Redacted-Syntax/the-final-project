@@ -1,5 +1,8 @@
 import Toggle from "./Toggle.jsx";
 import Button from "./Button.jsx";
+import "../index.css";
+
+
 function Card({ ext, onToggle, onRemove, darkMode }) {
   return (
     <div className="card">
