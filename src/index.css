@@ -1,56 +1,67 @@
-/* ---------- THEME VARIABLES ---------- */
+/* FONT IMPORT */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+/* RESET */
 * {
+    display: border-box;
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
+/* ---------- THEME VARIABLES ---------- */
+
 /* LIGHT = Madoka */
 .app.light {
-    --bg: #fff2f8;
+    --bg: #f7eff3;
     --surface: #ffffff;
     --surface-edge: #ffd0e4;
-    --text: #5a2a44;
+    --text: hsl(328, 36%, 26%);
     --text-soft: #9c6b86;
     --primary: #ff8fc0;
     --primary-strong: #e94b8a;
     --accent: #f5c94b;
     --danger: #ff5c8a;
     --shadow: rgba(233, 75, 138, 0.18);
-    --card-border: #ffd6e5;       
-     --slider-off: #d4c5dc;
+    --card-border: hsl(338, 100%, 92%);       
+     --slider-off: #d668b5;
     --toggle-knob: #ffffff;
-    --shadow: 0 2px 8px rgba(74, 63, 92, 0.08);
+    --shadow: 0 2px 8px hsla(330, 80%, 53%, 0.2);
 }
 
    
 .app.dark {
     --bg: #0a0e1a;
     --surface: #141a2e;
-    --surface-2: #1c2438;
-    --border: #2a3350;
-
+    --surface-edge: #2a2f4a;
     --text: #f5f7fa;
-    --text-muted: #8b95ad;
-
-    --accent: #f0455a;
-    --accent-hover: #d93a4d;
-    --accent-text: #ffffff;
-
-    --toggle-off: #3a4460;
+    --text-soft: #8b95ad;
+    --primary: #5c5e7e;
+    --primary-strong: #17bb90;
+    --accent: #60c0da;
+    --danger: hsl(0, 71%, 53%);
+    --shadow: rgba(0, 0, 0, 0.4);
+    --slider-on: #d309ee;
+    --card-border: #2a3050;
+    --slider-off: #cf4839;
     --toggle-knob: #ffffff;
-    --card-border: #4a3f5c;
-    --slider-off: #5a4f6c;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 /* ---------- PAGE ---------- */
 html,
 body,
-#root {
+#root { 
+    /* padding: auto; */
     height: 100%;
     margin: 0;
+   
 }
 .app {
-    background-color: transparent;
+ align-items: center;
+    justify-content: center;
+    background-color: var(--surface);
     min-height: 100%;
+    padding: 16px;
     background: var(--bg);
     color: var(--text);
     transition: background 0.35s ease, color 0.35s ease;
@@ -60,15 +71,28 @@ body,
 .filter-bar,
 .add-form {
     display: flex;
-    flex-flow: wrap;
+    flex-flow: row wrap;
     gap: 8px;
     padding: 16px;
     align-items: center;
 }
+.header {
+    background: var(--surface);
+    background-color: var(--surface-edge);
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--surface-edge);
+    border-radius: 14px;
+    padding: 12px 20px;
+    margin: 0 0 16px;
+}
 
 .header h1 {
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
     margin: 0;
-    color: var(--primary-strong);
 }
 
 .card-list {
@@ -76,6 +100,7 @@ body,
     flex-flow: wrap;
     gap: 16px;
     padding: 16px;
+    justify-content: center;
     list-style-type: none;
 }
 
@@ -126,46 +151,77 @@ body,
     padding-top: 12px;
 }
 .card:hover {
-    border-color: var(--soul-pink);
+    border-color: var(--danger);
 }
 
-/* ---------- BUTTONS + INPS ---------- */
+/* ---------- BUTTONS & stuff ------------ */
+.list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+}
+
+.list-head h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
 button {
     font: inherit;
     padding: 8px 16px;
     border-radius: 999px;
-    border: 2px solid var(--primary);
+    border: 2px solid var(--danger);
     background: var(--surface);
     color: var(--text);
 }
 
 button:hover {
-    background: var(--primary);
+    background: var(--surface);
     color: #fff;
     border-color: var(--primary-strong);
 }
 
 .card-bottom button {
-    border-color: var(--danger);
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--text);
 }
 
 .card-bottom button:hover {
+    color: var(--surface-edge);
     background: var(--danger);
     border-color: var(--danger);
 }
-
+.add-form {
+ margin: 0;
+ padding:0;
+    justify-content: center;
+}
 .add-form input {
+    align-self: center;
     padding: 8px 12px;
     border-radius: 10px;
-    border: 2px solid var(--surface-edge);
-    background: var(--surface);
+    border: 2px solid var(--danger);
+    background: var(--surface-edge);
     color: var(--text);
 }
 
 .add-form input::placeholder {
     color: var(--text-soft);
 }
+/* ---------- REMOVE BUTTON (outlined danger pill) ---------- */
+.card-bottom button {
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--text);
+}
 
+.card-bottom button:hover {
+    background: var(--danger);
+    color: var(--surface);
+    border-color: var(--surface);
+}
 /* ---------- TOGGLE SWITCH ---------- */
 .switch {
     position: relative;
@@ -181,6 +237,7 @@ button:hover {
 }
 
 .slider {
+
     position: absolute;
     cursor: pointer;
     top: 0;
@@ -214,7 +271,19 @@ button:hover {
 
 /* ---------- FILTER BUTTON ACTIVE ---------- */
 .filter-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--danger);
+    border: none;
     color: #ffffff;
+}
+.filter-btn {
+    border: none;
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 18px;
+}
+
+.filter-btn:hover {
+    border: none;
+    background: var(--surface-edge);
+    color: var(--text);
 }

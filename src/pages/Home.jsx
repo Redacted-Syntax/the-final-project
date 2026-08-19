@@ -16,6 +16,7 @@ function Home() {
   const [darkMode, setDarkMode] = useState(false); 
   const [newDescription, setNewDescription] = useState("");
 
+  
  
   
  
@@ -62,31 +63,32 @@ function Home() {
   });
 
   return (
-    <div className={darkMode ? "app dark" : "app light"}>
+        <div className={`app ${darkMode ? "dark" : "light"}`}>
       <header className="header">
         <h1> Extensions </h1>
         <Button onClick={() => setDarkMode(!darkMode)}>
           {darkMode ? (
             <>
-              Pink Mode
-              <img src={sunIcon} alt=" simple drawimg of the sun." />
+              <img src={sunIcon} alt=" simple drawimg of the sun." /> 
             </>
           ) : (
               <>
               <img src={moonIcon} alt=" simple drawimg of the moon." />
 
-              Dark mode
             </>
           )}
         </Button>
       
       </header>
 
-      <div className="filter-bar">
-        <Button onClick={() => handleFilterChange("all")}> All </Button>
-        <Button onClick={() => handleFilterChange("active")}> Active </Button>
-        <Button onClick={() => handleFilterChange("inactive")}> Inactive </Button>
-      </div>
+      <div className="list-head">
+  <h2>Extensions List</h2>
+  <div className="filter-bar">
+    <Button className={filter === "all" ? "filter-btn active" : "filter-btn"} onClick={() => handleFilterChange("all")}>All</Button>
+    <Button className={filter === "active" ? "filter-btn active" : "filter-btn"} onClick={() => handleFilterChange("active")}>Active</Button>
+    <Button className={filter === "inactive" ? "filter-btn active" : "filter-btn"} onClick={() => handleFilterChange("inactive")}>Inactive</Button>
+  </div>
+</div>
 
       <form className="add-form" onSubmit={handleAddExtension}>
         <input
@@ -109,6 +111,7 @@ function Home() {
           <Card
             key={ext.id}
             ext={ext}
+            darkMode={darkMode}
             onToggle={toggleActive}
             onRemove={removeExtension}
           />

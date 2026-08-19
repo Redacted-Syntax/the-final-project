@@ -1,6 +1,6 @@
 import Toggle from "./Toggle.jsx";
 import Button from "./Button.jsx";
-function Card({ ext, onToggle, onRemove }) {
+function Card({ ext, onToggle, onRemove, darkMode }) {
   return (
     <div className="card">
       <div className="card-top">
@@ -15,6 +15,7 @@ function Card({ ext, onToggle, onRemove }) {
         <Toggle
           isActive={ext.isActive}
           onChange={() => onToggle(ext.id)}
+          darkMode={darkMode}
         />
       </div>
     </div>
