@@ -30,26 +30,21 @@
 
    
 .app.dark {
-    --bg: #0a0e1a;
-    --surface: #141a2e;
-    --surface-edge: #2a2f4a;
-    --text: #f5f7fa;
-    --text-soft: #8b95ad;
-    --primary: #5c5e7e;
-    --primary-strong: #17bb90;
-    --accent: #60c0da;
-    --danger: hsl(0, 71%, 53%);
-    --shadow: rgba(0, 0, 0, 0.4);
-    --slider-on: #d309ee;
-    --card-border: #2a3050;
-    --slider-off: #cf4839;
-    --toggle-knob: #ffffff;
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --bg: #091540;
+    --surface: hsl(226, 25%, 17%);
+    --surface-edge: hsl(225, 23%, 24%);
+    --text: hsl(200, 60%, 99%);
+    --text-soft: hsl(0, 0%, 78%);
+    --primary: hsl(3, 86%, 64%);
+    --primary-strong: hsl(3, 71%, 56%);
+    --danger: hsl(3, 86%, 64%);
+    --shadow: rgba(0, 0, 0, 0.35);
 }
-
 /* ---------- PAGE ---------- */
+body {
+    font-family: "Noto Sans", sans-serif;
+}
 html,
-body,
 #root { 
     font-family: "Noto Sans", system-ui, sans-serif;
     /* padding: auto; */
@@ -99,20 +94,24 @@ font-family: "Noto Sans", system-ui, sans-serif;
 }
 
 .card-list {
-    display: flex;
-    flex-flow: wrap;
-    gap: 16px;
+    display: grid;
+grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin-inline: auto;
     padding: 16px;
-    justify-content: center;
     list-style-type: none;
+    align-items: stretch;
 }
-
+.card-desc {
+    flex: 1 1 auto;
+}
 .card {
+    height: 100%;
     border: 1px solid var(--text);   
  box-shadow: var(--card-border) 0px 2px 8px;
-    border-radius: 8px;
+    border-radius: 20px;
     padding: 16px;
-    width: 300px;
     display: flex;
     flex-flow: column;
     justify-content: space-between;
@@ -120,9 +119,15 @@ font-family: "Noto Sans", system-ui, sans-serif;
 }
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
     align-items: stretch;
+}
+.card-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .card-top {
@@ -131,18 +136,20 @@ font-family: "Noto Sans", system-ui, sans-serif;
 }
 
 .card-logo {
-    width: 48px;
-    height: 48px;
+    width: 68px;
+    height: 68px;
 }
 
 .card-top h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
     margin: 0 0 4px;
     color: var(--text);
 }
 
 .card-top p {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: 1rem;
     color: var(--text-soft);
 }
 
