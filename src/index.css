@@ -27,9 +27,9 @@
     --toggle-knob: #ffffff;
     --shadow: 0 2px 8px hsla(330, 80%, 53%, 0.2);
 }
-
    
 .app.dark {
+    
     --bg: #091540;
     --surface: hsl(226, 25%, 17%);
     --surface-edge: hsl(225, 23%, 24%);
@@ -42,7 +42,7 @@
 }
 /* ---------- PAGE ---------- */
 body {
-    font-family: "Noto Sans", sans-serif;
+    font-family: "Noto Sans", system-ui, sans-serif;
 }
 html,
 #root { 
@@ -104,6 +104,9 @@ grid-template-columns: repeat(3, 1fr);
     align-items: stretch;
 }
 .card-desc {
+    color:var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 4px;
     flex: 1 1 auto;
 }
 .card {
