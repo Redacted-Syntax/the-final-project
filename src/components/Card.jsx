@@ -9,7 +9,7 @@ function Card({ ext, onToggle, onRemove, darkMode }) {
       <div className="card-top">
         <img className="card-logo" src={ext.logo} alt={ext.name} />
         <div>
-          <h3>{ext.name}</h3>
+          <h3 className="card-title">{ext.name}</h3>
           <p className="card-desc">{ext.description}</p>
         </div>
       </div>
