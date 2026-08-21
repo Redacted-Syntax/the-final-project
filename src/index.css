@@ -35,7 +35,7 @@
     --surface-edge: hsl(225, 23%, 24%);
     --text: hsl(200, 60%, 99%);
     --text-soft: hsl(0, 0%, 78%);
-    --text-muted: hsl(0, 0%, 32%);
+    --text-muted: hsl(0, 0%, 60%);
     --primary: hsl(3, 86%, 64%);
     --primary-strong: hsl(3, 71%, 56%);
     --danger: hsl(3, 86%, 64%);
@@ -106,7 +106,7 @@ grid-template-columns: repeat(3, 1fr);
 }
 .card-desc {
     color:var(--text-muted);
-    font-size: .9em;
+    font-size: .8em;
     font-weight: 300;
     margin-top: 4px;
     flex: 1 1 auto;
